@@ -2,6 +2,7 @@ import { ElevenLabsRealtimeSttProvider } from './elevenlabs-realtime-stt-provide
 import { ElevenLabsTtsProvider } from './elevenlabs-tts-provider.js';
 import { OpenAiRealtimeSttProvider } from './openai-realtime-stt-provider.js';
 import { OpenAiTtsProvider } from './openai-tts-provider.js';
+import { SarvamSttProvider } from './sarvam-stt-provider.js';
 import { SarvamTtsProvider } from './sarvam-tts-provider.js';
 import { SupertonicTtsProvider } from './supertonic-provider.js';
 import { createProviderSpeechTest } from './provider-speech-test.js';
@@ -78,6 +79,10 @@ export function createRealtimeRegistry(config, env = process.env, { artifactPath
   } else if (config.sttProvider === 'elevenlabs') {
     sttProviders.set('elevenlabs', new ElevenLabsRealtimeSttProvider({
       apiKey: secret(env, 'ELEVENLABS_API_KEY'), model: config.sttModel, zeroRetention: config.elevenLabsZeroRetention === true,
+    }));
+  } else if (config.sttProvider === 'sarvam') {
+    sttProviders.set('sarvam', new SarvamSttProvider({
+      apiKey: secret(env, 'SARVAM_API_KEY'), model: config.sttModel || 'saaras:v4', language: config.sttLanguage || 'hi-IN',
     }));
   }
   if (config.ttsProvider === 'openai') {
