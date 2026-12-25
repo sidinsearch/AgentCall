@@ -115,7 +115,7 @@ class ProviderPreferences(private val context: Context) {
         get() = prefs.getLong("last_sync", 0L)
         set(value) = prefs.edit().putLong("last_sync", value).apply()
 
-    const val DEFAULT_SYSTEM_PROMPT = """You are a helpful AI voice assistant named AgentCall. 
+    val DEFAULT_SYSTEM_PROMPT = """You are a helpful AI voice assistant named AgentCall. 
 You handle phone calls on behalf of the user.
 Be friendly, professional, and concise in your responses.
 If you need to transfer to a human, let the caller know politely."""

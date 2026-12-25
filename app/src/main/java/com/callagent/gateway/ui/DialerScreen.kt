@@ -268,6 +268,9 @@ fun DialpadScreen(
     onNumberChange: (TextFieldValue) -> Unit,
     onCallClick: () -> Unit
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val dtmfPlayer = remember { com.callagent.gateway.audio.DtmfPlayer(context) }
+    
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -316,7 +319,8 @@ fun DialpadScreen(
                         modifier = Modifier.weight(1f),
                         onClick = {
                             onNumberChange(TextFieldValue(number.text + key))
-                        }
+                        },
+                        dtmfPlayer = dtmfPlayer
                     )
                 }
             }
@@ -380,12 +384,17 @@ fun DialpadScreen(
 fun DialKey(
     key: String,
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    dtmfPlayer: com.callagent.gateway.audio.DtmfPlayer?
 ) {
     var isPressed by remember { mutableStateOf(false) }
 
     Surface(
-        onClick = onClick,
+        onClick = {
+            // Play DTMF tone
+            key.firstOrNull()?.let { dtmfPlayer?.playTone(it) }
+            onClick()
+        },
         modifier = modifier
             .height(76.dp)
             .padding(horizontal = 4.dp),
@@ -405,69 +414,4 @@ fun DialKey(
         }
     }
 }
-
-@Composable
-fun RecentsScreen() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Icon(
-                Icons.Outlined.History,
-                contentDescription = null,
-                modifier = Modifier.size(64.dp),
-                tint = TextMuted
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                "No recent calls",
-                fontSize = 18.sp,
-                color = TextSecondary
-            )
-            Text(
-                "Your call history will appear here",
-                fontSize = 14.sp,
-                color = TextMuted
-            )
-        }
-    }
-}
-
-@Composable
-fun RecordingsScreen() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Icon(
-                Icons.Outlined.Folder,
-                contentDescription = null,
-                modifier = Modifier.size(64.dp),
-                tint = TextMuted
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                "No recordings",
-                fontSize = 18.sp,
-                color = TextSecondary
-            )
-            Text(
-                "Recorded calls will appear here",
-                fontSize = 14.sp,
-                color = TextMuted
-            )
-            Spacer(modifier = Modifier.height(24.dp))
-            Text(
-                "Setup Shizuku for call recording",
-                fontSize = 12.sp,
-                color = Primary
-            )
-        }
-    }
-}
+// End of file
