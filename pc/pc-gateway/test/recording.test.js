@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
+import { createReceiptSigner, verifyCallReceipt } from '../src/call-receipt.js';
 import { CallRecorder, RecordingManager, WavTrack } from '../src/recording.js';
 
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
@@ -88,7 +89,11 @@ test('WAV track completes a partial final header write before syncing and closin
 test('recording manager preflight and recorder finalize authoritative call artifacts', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'agentcall-recording-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const manager = new RecordingManager({ root, minFreeBytes: 1024 });
+  const manager = new RecordingManager({
+    root,
+    minFreeBytes: 1024,
+    receiptSigner: createReceiptSigner({ controllerSecret: Buffer.alloc(32, 9) }),
+  });
   const health = await manager.health();
   assert.deepEqual(health, { healthy: true, reason: 'ok' });
   await assert.rejects(() => manager.start({ callId: '../escape', consent: { recorded: true } }), /callId/i);
@@ -113,8 +118,10 @@ test('recording manager preflight and recorder finalize authoritative call artif
 
   assert.equal(result.complete, true);
   assert.deepEqual(result.files.sort(), [
-    'agent.wav', 'checksums.sha256', 'conversation.mkv', 'conversation.wav', 'events.jsonl', 'manifest.json', 'remote.wav', 'transcript.jsonl',
+    'agent.wav', 'checksums.sha256', 'conversation.mkv', 'conversation.wav', 'events.jsonl', 'manifest.json', 'receipt.json', 'remote.wav', 'transcript.jsonl',
   ]);
+  assert.equal(verifyCallReceipt(result.receipt), true);
+  assert.equal(result.receipt.payload.callId, 'call-001');
   const remoteWav = await readFile(join(result.directory, 'remote.wav'));
   const agentWav = await readFile(join(result.directory, 'agent.wav'));
   assert.equal(remoteWav.subarray(0, 4).toString(), 'RIFF');

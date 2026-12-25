@@ -3,6 +3,7 @@ import { EventEmitter } from 'node:events';
 import { dirname } from 'node:path';
 
 import { AdbManager } from './adb-manager.js';
+import { describeAccess, tierAllows, tierRequirement } from './access-tier.js';
 import { DeviceClient } from './device-client.js';
 import { NetworkAdbManager } from './network-adb-manager.js';
 import { NetworkDeviceClient } from './network-device-client.js';
@@ -110,6 +111,12 @@ export class Gateway extends EventEmitter {
     this.setRecordingSyncRetryTimer = options.setRecordingSyncRetryTimer ?? setTimeout;
     this.clearRecordingSyncRetryTimer = options.clearRecordingSyncRetryTimer ?? clearTimeout;
     this.runtimeIdentity = options.runtimeIdentity ?? { identity: 'HARDWARE', simulator: false };
+    this.phoneCapabilities = [];
+    this.accessNegotiated = false;
+    this.access = describeAccess({
+      capabilities: this.phoneCapabilities,
+      runtimeIdentity: this.runtimeIdentity,
+    });
     this.phoneRecordingSyncSupported = false;
     this.phoneRecordingCopy = { state: 'unavailable', reason: 'phone capability not negotiated' };
     this.pendingPhoneRecordingSyncs = new Map();
@@ -271,7 +278,13 @@ export class Gateway extends EventEmitter {
       if (!this.activeRecorder || value.callId !== this.activeRecordingCallId) return;
     }
     if (value.event === 'capabilities' && Array.isArray(value.values)) {
-      this.phoneRecordingSyncSupported = value.values.includes('recording_sync_v1');
+      this.accessNegotiated = true;
+      this.phoneCapabilities = value.values.filter((entry) => typeof entry === 'string');
+      this.access = describeAccess({
+        capabilities: this.phoneCapabilities,
+        runtimeIdentity: this.runtimeIdentity,
+      });
+      this.phoneRecordingSyncSupported = this.phoneCapabilities.includes('recording_sync_v1');
       this.phoneRecordingCopy = this.phoneRecordingSyncSupported
         ? { state: 'ready', reason: 'recording_sync_v1 negotiated' }
         : { state: 'unavailable', reason: 'phone capability not negotiated' };
@@ -692,6 +705,10 @@ export class Gateway extends EventEmitter {
       },
       recording: { ...this.recordingHealth, active: this.activeRecorder !== null },
       phoneRecordingCopy: { ...this.phoneRecordingCopy },
+      access: {
+        tier: this.access.tier,
+        features: { ...this.access.features },
+      },
       realtime: { ...this.realtimeHealth, active: this.activeRealtime !== null },
       currentCall: this.currentCall ? structuredClone(this.currentCall) : null,
       metrics: { ...this.metrics },
@@ -704,6 +721,11 @@ export class Gateway extends EventEmitter {
       tools: [...TOOL_NAMES],
       transport: 'stdio',
       protocolVersion: '2024-11-05',
+      access: {
+        tier: this.access.tier,
+        features: { ...this.access.features },
+        capabilities: [...this.access.capabilities],
+      },
       framing: { kinds: ['CONTROL', 'EVENT'], directions: ['HOST_TO_DEVICE', 'DEVICE_TO_HOST'] },
       policy: {
         dialEnabled: this.policy.options.dialEnabled,

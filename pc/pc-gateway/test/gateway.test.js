@@ -241,6 +241,17 @@ test('start acknowledges recorder health to Android immediately after connecting
   });
   await gateway.start();
   assert.equal(device.controls.length, 2);
+  assert.deepEqual(gateway.status().access, {
+    tier: 'screen',
+    features: {
+      screen: true,
+      redirect: false,
+      fullDuplexAudio: false,
+      cellularAudio: false,
+      recordCallAudio: false,
+      originateCalls: false,
+    },
+  });
   assert.deepEqual(JSON.parse(device.controls[0].payload.toString('utf8')), { command: 'capabilities' });
   assert.deepEqual(JSON.parse(device.controls[1].payload.toString('utf8')), {
     command: 'recording_health',

@@ -10,6 +10,7 @@ import { AgentAnsweringSettingsStore, agentAnsweringPathFromEnv } from './agent-
 import { BootstrapClient } from './bootstrap-client.js';
 import { BootstrapTransport } from './bootstrap-transport.js';
 import { ControllerCredentialStore } from './controller-credential-store.js';
+import { createReceiptSigner } from './call-receipt.js';
 import { DeviceClient } from './device-client.js';
 import { NetworkAdbManager } from './network-adb-manager.js';
 import { NetworkBootstrapTransport } from './network-bootstrap-transport.js';
@@ -369,6 +370,9 @@ export async function runGatewayd({
     const recording = createRecordingManager({
       ...config.recording,
       exportRoot: recordingExportRoot,
+      ...(config.mode === 'simulator' && controllerSecret
+        ? { receiptSigner: createReceiptSigner({ controllerSecret }) }
+        : {}),
     });
     const phoneData = createPhoneDataStore({ root: join(dirname(config.recording.root), 'phone-data') });
     const callerMemory = config.callerMemory.enabled ? createCallerMemory(config.callerMemory) : null;

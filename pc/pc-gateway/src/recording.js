@@ -7,6 +7,7 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
+import { signCallReceipt } from './call-receipt.js';
 import { PCM_FRAME_BYTES, PCM_SAMPLE_RATE } from './framing.js';
 
 const execFileAsync = promisify(execFile);
@@ -158,6 +159,7 @@ export class RecordingManager {
     minFreeBytes = 1024 * 1024 * 1024,
     ffmpegPath = 'ffmpeg',
     execFileImpl = execFileAsync,
+    receiptSigner = null,
   } = {}) {
     if (typeof root !== 'string' || root.length === 0) throw new Error('recording root is required');
     if (exportRoot !== null
@@ -171,6 +173,7 @@ export class RecordingManager {
     this.minFreeBytes = minFreeBytes;
     this.ffmpegPath = ffmpegPath;
     this.execFileImpl = execFileImpl;
+    this.receiptSigner = receiptSigner;
     this.auditWork = Promise.resolve();
   }
 
@@ -364,18 +367,22 @@ export class RecordingManager {
       agent,
       ffmpegPath: this.ffmpegPath,
       execFileImpl: this.execFileImpl,
+      receiptSigner: this.receiptSigner,
     });
   }
 }
 
 export class CallRecorder {
-  constructor({ directory, metadata, remote, agent, ffmpegPath, execFileImpl = execFileAsync }) {
+  constructor({
+    directory, metadata, remote, agent, ffmpegPath, execFileImpl = execFileAsync, receiptSigner = null,
+  }) {
     this.directory = directory;
     this.metadata = metadata;
     this.remote = remote;
     this.agent = agent;
     this.ffmpegPath = ffmpegPath;
     this.execFileImpl = execFileImpl;
+    this.receiptSigner = receiptSigner;
     this.ready = true;
     this.finalized = false;
   }
@@ -467,7 +474,17 @@ export class CallRecorder {
     const checksumNames = [...immutableNames, 'manifest.json'].sort();
     const checksumText = `${(await Promise.all(checksumNames.map(async (name) => `${await digest(join(this.directory, name))}  ${name}`))).join('\n')}\n`;
     await atomicWrite(join(this.directory, 'checksums.sha256'), checksumText);
+    let receipt = null;
+    if (complete && this.receiptSigner) {
+      receipt = signCallReceipt({
+        signer: this.receiptSigner,
+        manifest,
+        call: this.metadata,
+      });
+      await atomicWrite(join(this.directory, 'receipt.json'), `${JSON.stringify(receipt, null, 2)}\n`);
+    }
     const files = [...REQUIRED_ARTIFACTS.filter((name) => checksumNames.includes(name)), 'checksums.sha256'];
-    return { complete, directory: this.directory, files };
+    if (receipt) files.push('receipt.json');
+    return { complete, directory: this.directory, files, receipt };
   }
 }

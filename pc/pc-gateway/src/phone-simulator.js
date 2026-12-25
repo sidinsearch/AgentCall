@@ -39,7 +39,13 @@ function parseJson(payload) {
 }
 
 export class PhoneSimulator extends EventEmitter {
-  constructor({ port = 0, enrollmentSecret, authTimeoutMs = 3_000, autoEnd = false } = {}) {
+  constructor({
+    port = 0,
+    enrollmentSecret,
+    authTimeoutMs = 3_000,
+    autoEnd = false,
+    capabilities = ['tier_managed_v1', 'recording_sync_v1', 'contacts_sync_v1', 'call_log_sync_v1'],
+  } = {}) {
     super();
     if (!Buffer.isBuffer(enrollmentSecret) || enrollmentSecret.length !== 32) {
       throw new Error('simulator enrollment secret must be exactly 32 bytes');
@@ -49,8 +55,13 @@ export class PhoneSimulator extends EventEmitter {
     }
     this.port = port;
     this.enrollmentSecret = Buffer.from(enrollmentSecret);
+    if (!Array.isArray(capabilities)
+        || capabilities.some((value) => typeof value !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(value))) {
+      throw new Error('simulator capabilities must be valid strings');
+    }
     this.authTimeoutMs = authTimeoutMs;
     this.autoEnd = autoEnd;
+    this.capabilities = [...new Set(capabilities)];
     this.server = null;
     this.leaseSocket = null;
     this.sockets = new Set();
@@ -148,6 +159,7 @@ export class PhoneSimulator extends EventEmitter {
     };
     socket.on('data', consume);
     this.#sendControl(socket, { event: 'identity', identity: 'SIMULATOR', simulator: true });
+    this.#sendControl(socket, { event: 'capabilities', values: this.capabilities });
     if (initialData.length > 0) consume(initialData);
   }
 

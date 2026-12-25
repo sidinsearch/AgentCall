@@ -31,8 +31,12 @@ test('phone simulator announces explicit identity and exercises canonical full-d
   client.on('event', (frame) => events.push(json(frame)));
   client.on('pcm', (frame) => remote.push(frame.payload));
   await client.connect({ host: '127.0.0.1', port: simulator.port });
-  await waitFor(() => controls.length === 1, 'simulator identity');
+  await waitFor(() => controls.length === 2, 'simulator handshake');
   assert.deepEqual(controls[0], { event: 'identity', identity: 'SIMULATOR', simulator: true });
+  assert.deepEqual(controls[1], {
+    event: 'capabilities',
+    values: ['tier_managed_v1', 'recording_sync_v1', 'contacts_sync_v1', 'call_log_sync_v1'],
+  });
 
   await client.sendControl({
     payload: Buffer.from(JSON.stringify({ command: 'dial', callId: 'call-1' })),
