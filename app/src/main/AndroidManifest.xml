@@ -59,10 +59,11 @@
             android:label="Gateway" />
 
         <activity
-            android:name=".dialer.DialerActivity"
+            android:name=".ui.ComposeDialerActivity"
             android:exported="true"
             android:label="AgentCall"
-            android:launchMode="singleTop">
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.AgentCall.Compose">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -76,12 +77,13 @@
                 <data android:scheme="tel" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.CALL" />
-                <data android:scheme="tel" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
         </activity>
+
+        <activity
+            android:name=".dialer.DialerActivity"
+            android:exported="false"
+            android:label="AgentCall Legacy"
+            android:launchMode="singleTop" />
 
         <activity
             android:name=".usb.UsbGatewayActivity"
@@ -117,5 +119,14 @@
             android:name=".network.NetworkGatewayService"
             android:foregroundServiceType="phoneCall"
             android:exported="false" />
+
+        <!-- Shizuku Provider for root-free privileged operations -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
     </application>
 </manifest>

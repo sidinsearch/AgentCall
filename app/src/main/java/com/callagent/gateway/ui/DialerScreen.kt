@@ -1,0 +1,464 @@
+package com.callagent.gateway.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.callagent.gateway.ui.theme.*
+
+/**
+ * Modern Dialer Screen with Linear-inspired dark UI
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DialerScreen(
+    onCallButtonClick: (String) -> Unit = {},
+    onGatewayClick: () -> Unit = {},
+    statusText: String = "Ready to call",
+    shizukuState: ShizukuState = ShizukuState.NotInstalled
+) {
+    var selectedTab by remember { mutableStateOf(DialerTab.DIALPAD) }
+    var dialNumber by remember { mutableStateOf(TextFieldValue("")) }
+
+    Scaffold(
+        containerColor = Background,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "AgentCall",
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = TextPrimary
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        ShizukuStatusIndicator(state = shizukuState)
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = BackgroundElevated,
+                    titleContentColor = TextPrimary
+                ),
+                actions = {
+                    OutlinedButton(
+                        onClick = onGatewayClick,
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = Secondary
+                        ),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Icon(Icons.Outlined.Settings, contentDescription = "Gateway")
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Gateway")
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                }
+            )
+        },
+        bottomBar = {
+            NavigationBar(
+                containerColor = BackgroundElevated,
+                contentColor = TextSecondary
+            ) {
+                NavigationBarItem(
+                    selected = selectedTab == DialerTab.RECENTS,
+                    onClick = { selectedTab = DialerTab.RECENTS },
+                    icon = { Icon(Icons.Outlined.History, "Recents") },
+                    label = { Text("Recents") },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = TabActive,
+                        indicatorColor = TabActive.copy(alpha = 0.2f)
+                    )
+                )
+                NavigationBarItem(
+                    selected = selectedTab == DialerTab.CONTACTS,
+                    onClick = { selectedTab = DialerTab.CONTACTS },
+                    icon = { Icon(Icons.Outlined.Person, "Contacts") },
+                    label = { Text("Contacts") },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = TabActive,
+                        indicatorColor = TabActive.copy(alpha = 0.2f)
+                    )
+                )
+                NavigationBarItem(
+                    selected = selectedTab == DialerTab.DIALPAD,
+                    onClick = { selectedTab = DialerTab.DIALPAD },
+                    icon = { Icon(Icons.Outlined.Dialpad, "Keypad") },
+                    label = { Text("Keypad") },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = TabActive,
+                        indicatorColor = TabActive.copy(alpha = 0.2f)
+                    )
+                )
+                NavigationBarItem(
+                    selected = selectedTab == DialerTab.RECORDINGS,
+                    onClick = { selectedTab = DialerTab.RECORDINGS },
+                    icon = { Icon(Icons.Outlined.Folder, "Recordings") },
+                    label = { Text("Recordings") },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = TabActive,
+                        indicatorColor = TabActive.copy(alpha = 0.2f)
+                    )
+                )
+            }
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .background(Background)
+        ) {
+            // Status banner
+            StatusBanner(text = statusText)
+
+            when (selectedTab) {
+                DialerTab.RECENTS -> RecentsScreen()
+                DialerTab.CONTACTS -> ContactsScreen()
+                DialerTab.DIALPAD -> {
+                    DialpadScreen(
+                        number = dialNumber,
+                        onNumberChange = { dialNumber = it },
+                        onCallClick = { onCallButtonClick(dialNumber.text) }
+                    )
+                }
+                DialerTab.RECORDINGS -> RecordingsScreen()
+            }
+        }
+    }
+}
+
+enum class DialerTab {
+    RECENTS, CONTACTS, DIALPAD, RECORDINGS
+}
+
+sealed class ShizukuState {
+    object NotInstalled : ShizukuState()
+    object NotRunning : ShizukuState()
+    object NotAuthorized : ShizukuState()
+    object Connecting : ShizukuState()
+    object Ready : ShizukuState()
+    data class Error(val message: String) : ShizukuState()
+}
+
+@Composable
+fun ShizukuStatusIndicator(state: ShizukuState) {
+    val (color, text) = when (state) {
+        is ShizukuState.NotInstalled -> Border to "Install Shizuku"
+        is ShizukuState.NotRunning -> Warning to "Start Shizuku"
+        is ShizukuState.NotAuthorized -> Warning to "Authorize"
+        is ShizukuState.Connecting -> Info to "Connecting..."
+        is ShizukuState.Ready -> Success to "Recording Ready"
+        is ShizukuState.Error -> Error to state.message
+    }
+
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = color.copy(alpha = 0.2f),
+        modifier = Modifier.padding(4.dp)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .background(color, CircleShape)
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = text,
+                fontSize = 12.sp,
+                color = color
+            )
+        }
+    }
+}
+
+@Composable
+fun StatusBanner(text: String) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = RoundedCornerShape(12.dp),
+        color = BackgroundElevated
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                Icons.Outlined.Info,
+                contentDescription = null,
+                tint = Secondary,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = text,
+                fontSize = 14.sp,
+                color = TextSecondary
+            )
+        }
+    }
+}
+
+@Composable
+fun DialpadScreen(
+    number: TextFieldValue,
+    onNumberChange: (TextFieldValue) -> Unit,
+    onCallClick: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // Number display
+        OutlinedTextField(
+            value = number,
+            onValueChange = onNumberChange,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 24.dp),
+            textStyle = LocalTextStyle.current.copy(
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextPrimary
+            ),
+            placeholder = {
+                Text(
+                    "Enter number",
+                    color = TextMuted,
+                    fontSize = 24.sp
+                )
+            },
+            singleLine = true,
+            colors = TextFieldDefaults.outlinedTextFieldColors(
+                containerColor = BackgroundElevated,
+                unfocusedBorderColor = Border,
+                focusedBorderColor = Primary,
+                cursorColor = Primary
+            ),
+            shape = RoundedCornerShape(16.dp)
+        )
+
+        // Keypad grid
+        val keys = listOf(
+            listOf("1", "2", "3"),
+            listOf("4", "5", "6"),
+            listOf("7", "8", "9"),
+            listOf("*", "0", "#")
+        )
+
+        keys.forEach { row ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                row.forEach { key ->
+                    DialKey(
+                        key = key,
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            onNumberChange(number + key)
+                        }
+                    )
+                }
+            }
+        }
+
+        // Action buttons
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 24.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Backspace
+            FilledTonalButton(
+                onClick = {
+                    if (number.text.isNotEmpty()) {
+                        onNumberChange(TextFieldValue(
+                            text = number.text.dropLast(1)
+                        ))
+                    }
+                },
+                modifier = Modifier
+                    .weight(1f)
+                    .height(64.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = KeyBackground
+                )
+            ) {
+                Icon(
+                    Icons.Outlined.Backspace,
+                    contentDescription = "Delete",
+                    tint = TextPrimary
+                )
+            }
+
+            // Call button
+            Button(
+                onClick = onCallClick,
+                modifier = Modifier
+                    .weight(2f)
+                    .height(64.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = CallActive
+                )
+            ) {
+                Icon(
+                    Icons.Filled.Call,
+                    contentDescription = "Call"
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Call", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+@Composable
+fun DialKey(
+    key: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    var isPressed by remember { mutableStateOf(false) }
+
+    Surface(
+        onClick = onClick,
+        modifier = modifier.height(72.dp),
+        shape = RoundedCornerShape(16.dp),
+        color = if (isPressed) KeyPressed else KeyBackground,
+        tonalElevation = 0.dp
+    ) {
+        Box(
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = key,
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextPrimary
+            )
+        }
+    }
+}
+
+@Composable
+fun RecentsScreen() {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                Icons.Outlined.History,
+                contentDescription = null,
+                modifier = Modifier.size(64.dp),
+                tint = TextMuted
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                "No recent calls",
+                fontSize = 18.sp,
+                color = TextSecondary
+            )
+            Text(
+                "Your call history will appear here",
+                fontSize = 14.sp,
+                color = TextMuted
+            )
+        }
+    }
+}
+
+@Composable
+fun ContactsScreen() {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                Icons.Outlined.Person,
+                contentDescription = null,
+                modifier = Modifier.size(64.dp),
+                tint = TextMuted
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                "No contacts",
+                fontSize = 18.sp,
+                color = TextSecondary
+            )
+            Text(
+                "Grant contacts permission to see your contacts",
+                fontSize = 14.sp,
+                color = TextMuted
+            )
+        }
+    }
+}
+
+@Composable
+fun RecordingsScreen() {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                Icons.Outlined.Folder,
+                contentDescription = null,
+                modifier = Modifier.size(64.dp),
+                tint = TextMuted
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                "No recordings",
+                fontSize = 18.sp,
+                color = TextSecondary
+            )
+            Text(
+                "Recorded calls will appear here",
+                fontSize = 14.sp,
+                color = TextMuted
+            )
+            Spacer(modifier = Modifier.height(24.dp))
+            Text(
+                "Setup Shizuku for recording without root",
+                fontSize = 12.sp,
+                color = Secondary
+            )
+        }
+    }
+}

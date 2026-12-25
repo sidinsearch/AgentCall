@@ -78,6 +78,16 @@
     <style name="AppAlertDialog" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
         <item name="android:background">@color/surface</item>
     </style>
+    
+    <!-- Compose theme - full screen dark theme for modern UI -->
+    <style name="Theme.AgentCall.Compose" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#111827</item>
+        <item name="android:navigationBarColor">#111827</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorBackground">#111827</item>
+        <item name="android:windowBackground">#111827</item>
+    </style>
 
     <!-- Dial-pad button: quiet bordered surface that fills its grid cell. -->
     <style name="DialButton">
