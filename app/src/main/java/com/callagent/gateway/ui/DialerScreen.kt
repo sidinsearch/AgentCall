@@ -412,36 +412,6 @@ fun RecentsScreen() {
 }
 
 @Composable
-fun ContactsScreen() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Icon(
-                Icons.Outlined.Person,
-                contentDescription = null,
-                modifier = Modifier.size(64.dp),
-                tint = TextMuted
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                "No contacts",
-                fontSize = 18.sp,
-                color = TextSecondary
-            )
-            Text(
-                "Grant contacts permission to see your contacts",
-                fontSize = 14.sp,
-                color = TextMuted
-            )
-        }
-    }
-}
-
-@Composable
 fun RecordingsScreen() {
     Box(
         modifier = Modifier.fillMaxSize(),
