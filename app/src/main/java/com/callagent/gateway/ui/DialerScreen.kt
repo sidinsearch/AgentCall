@@ -56,16 +56,30 @@ fun DialerScreen(
                     titleContentColor = TextPrimary
                 ),
                 actions = {
-                    OutlinedButton(
+                    Surface(
                         onClick = onGatewayClick,
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = Primary
-                        ),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(16.dp),
+                        color = Primary.copy(alpha = 0.15f),
+                        modifier = Modifier.height(28.dp)
                     ) {
-                        Icon(Icons.Outlined.Settings, contentDescription = "Gateway")
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("Gateway")
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                Icons.Outlined.Settings,
+                                contentDescription = "Gateway",
+                                tint = Primary,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                "Gateway",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = Primary
+                            )
+                        }
                     }
                     Spacer(modifier = Modifier.width(12.dp))
                 }
@@ -160,33 +174,34 @@ sealed class ShizukuState {
 @Composable
 fun ShizukuStatusIndicator(state: ShizukuState, onClick: () -> Unit = {}) {
     val (color, text) = when (state) {
-        is ShizukuState.NotInstalled -> Primary to "Setup Shizuku"
-        is ShizukuState.NotRunning -> Warning to "Start Shizuku"
+        is ShizukuState.NotInstalled -> Primary to "Setup"
+        is ShizukuState.NotRunning -> Warning to "Start"
         is ShizukuState.NotAuthorized -> Warning to "Authorize"
-        is ShizukuState.Connecting -> Info to "Connecting..."
-        is ShizukuState.Ready -> Success to "Recording Ready"
-        is ShizukuState.Error -> Error to state.message
+        is ShizukuState.Connecting -> Info to "..."
+        is ShizukuState.Ready -> Success to "Ready"
+        is ShizukuState.Error -> Error to "Error"
     }
 
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
-        color = color.copy(alpha = 0.2f),
-        modifier = Modifier.padding(4.dp)
+        shape = RoundedCornerShape(16.dp),
+        color = color.copy(alpha = 0.15f),
+        modifier = Modifier.height(28.dp)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
-                    .size(8.dp)
+                    .size(6.dp)
                     .background(color, CircleShape)
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = text,
-                fontSize = 12.sp,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
                 color = color
             )
         }
