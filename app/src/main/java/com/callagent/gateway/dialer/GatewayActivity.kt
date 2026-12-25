@@ -143,7 +143,7 @@ class GatewayActivity : Activity() {
                 textSize = 22f
                 gravity = Gravity.CENTER
                 setTextColor(primaryDark)
-                background = rounded(0F065E58.toInt(), dp(12), Color.TRANSPARENT)
+                background = rounded(0x065E58, dp(12), Color.TRANSPARENT)
                 layoutParams = LinearLayout.LayoutParams(dp(48), dp(48))
             }
             addView(badge)

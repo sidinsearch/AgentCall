@@ -26,7 +26,7 @@
     <color name="text_primary">#F9FAFB</color>
     <color name="text_secondary">#9CA3AF</color>
     <color name="text_muted">#6B7280</color>
-    <color name="text_label">#374151</text>
+    <color name="text_label">#374151</color>
     <color name="text_log">#D1D5DB</color>
     <color name="text_hint">#6B7280</color>
     <color name="hero_text_primary">#14B8A6</color>
