@@ -311,7 +311,7 @@ fun MessageBubble(msg: ChatMsg) {
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    formatTime(msg.time),
+                    formatCallTime(msg.time),
                     fontSize = 11.sp,
                     color = if (msg.fromUser) Color.White.copy(alpha = 0.7f) else TextMut
                 )
@@ -345,7 +345,7 @@ fun CallBtn(
     }
 }
 
-fun formatTime(ts: Long): String {
+fun formatCallTime(ts: Long): String {
     val sdf = java.text.SimpleDateFormat("h:mm a", java.util.Locale.getDefault())
     return sdf.format(java.util.Date(ts))
 }

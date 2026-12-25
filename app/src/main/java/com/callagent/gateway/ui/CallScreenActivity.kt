@@ -161,7 +161,7 @@ fun CallScreen(
         Text(
             when (callState) {
                 "connecting" -> "Calling..."
-                "connected" -> formatDuration(callDuration)
+                "connected" -> formatCallDuration(callDuration)
                 else -> "Ended"
             },
             fontSize = 18.sp,
@@ -288,8 +288,8 @@ fun CallControlButton(
     }
 }
 
-fun formatDuration(seconds: Long): String {
-    val mins = TimeUnit.SECONDS.toMinutes(seconds)
+fun formatCallDuration(seconds: Long): String {
+    val mins = java.util.concurrent.TimeUnit.SECONDS.toMinutes(seconds)
     val secs = seconds % 60
     return String.format("%02d:%02d", mins, secs)
 }

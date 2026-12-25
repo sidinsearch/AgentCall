@@ -235,7 +235,7 @@ fun CallItem(
                     )
                     if (call.duration > 0) {
                         Text(
-                            text = " • ${formatDuration(call.duration)}",
+                            text = " • ${formatRecentDuration(call.duration)}",
                             fontSize = 12.sp,
                             color = TextMut
                         )
@@ -246,7 +246,7 @@ fun CallItem(
             // Time
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    text = formatTime(call.date),
+                    text = formatRecentTime(call.date),
                     fontSize = 12.sp,
                     color = TextMut
                 )
@@ -307,7 +307,7 @@ fun loadCallHistory(context: android.content.Context): List<CallRecord> {
     return calls
 }
 
-fun formatTime(timestamp: Long): String {
+fun formatRecentTime(timestamp: Long): String {
     val now = System.currentTimeMillis()
     val diff = now - timestamp
     
@@ -323,7 +323,7 @@ fun formatTime(timestamp: Long): String {
     }
 }
 
-fun formatDuration(seconds: Long): String {
+fun formatRecentDuration(seconds: Long): String {
     val mins = seconds / 60
     val secs = seconds % 60
     return if (mins > 0) "${mins}m ${secs}s" else "${secs}s"

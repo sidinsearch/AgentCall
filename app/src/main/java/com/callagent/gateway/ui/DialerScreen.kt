@@ -31,6 +31,9 @@ private val Info = Color(0xFF3B82F6)
 private val Error = Color(0xFFEF4444)
 private val TabActive = Primary
 private val Border = Color(0xFF334155)
+private val KeyBackground = Color(0xFF374151)
+private val KeyPressed = Color(0xFF4B5563)
+private val CallActive = Color(0xFF22C55E)
 
 /**
  * Modern Dialer Screen with Linear-inspired dark UI

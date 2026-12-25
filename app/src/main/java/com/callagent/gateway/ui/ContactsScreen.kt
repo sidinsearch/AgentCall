@@ -22,6 +22,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 // Colors (inline)
 private val Background = Color(0xFF0F172A)
@@ -34,9 +37,6 @@ private val TextMuted = Color(0xFF94A3B8)
 private val Success = Color(0xFF10B981)
 private val Warning = Color(0xFFF59E0B)
 private val Border = Color(0xFF334155)
-import androidx.core.content.ContextCompat
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 data class Contact(
     val id: String,
