@@ -22,14 +22,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 // Colors
-private val Bg = Color(0xFF0F172A)
-private val BgElevated = Color(0xFF1E293B)
+private val Background = Color(0xFF0F172A)
+private val BackgroundElevated = Color(0xFF1E293B)
 private val Primary = Color(0xFF0EA5E9)
 private val PrimaryLight = Color(0xFF38BDF8)
-private val TextPri = Color(0xFFF1F5F9)
-private val TextSec = Color(0xFFCBD5E1)
-private val TextMut = Color(0xFF94A3B8)
+private val TextPrimarymary = Color(0xFFF1F5F9)
+private val TextSecondaryondary = Color(0xFFCBD5E1)
+private val TextMuteded = Color(0xFF94A3B8)
 private val Success = Color(0xFF10B981)
+private val Warning = Color(0xFFF59E0B)
+private val Error = Color(0xFFEF4444)
 private val Border = Color(0xFF334155)
 
 class GatewayActivity : ComponentActivity() {
@@ -59,7 +61,7 @@ fun GatewaySelectScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Bg)
+            .background(Background)
     ) {
         // Header
         TopAppBar(
@@ -67,15 +69,15 @@ fun GatewaySelectScreen(
                 Text(
                     "Connect to Desktop",
                     fontWeight = FontWeight.Bold,
-                    color = TextPri
+                    color = TextPrimary
                 )
             },
             navigationIcon = {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.Filled.ArrowBack, "Back", tint = TextPri)
+                    Icon(Icons.Filled.ArrowBack, "Back", tint = TextPrimary)
                 }
             },
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = BgElevated)
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = BackgroundElevated)
         )
 
         // Content
@@ -89,7 +91,7 @@ fun GatewaySelectScreen(
             Text(
                 "Choose how to connect to your desktop AgentCall gateway",
                 fontSize = 16.sp,
-                color = TextSec,
+                color = TextSecondary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -124,7 +126,7 @@ fun GatewaySelectScreen(
             Text(
                 "Both require AgentCall Desktop running on your computer",
                 fontSize = 13.sp,
-                color = TextMut,
+                color = TextMuted,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -147,7 +149,7 @@ fun GatewayOptionCard(
             .fillMaxWidth()
             .clickable { onClick() },
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = BgElevated)
+        colors = CardDefaults.cardColors(containerColor = BackgroundElevated)
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Row(
@@ -173,7 +175,7 @@ fun GatewayOptionCard(
                             title,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
-                            color = TextPri
+                            color = TextPrimary
                         )
                         if (status != null) {
                             Spacer(modifier = Modifier.width(8.dp))
@@ -194,14 +196,14 @@ fun GatewayOptionCard(
                     Text(
                         subtitle,
                         fontSize = 14.sp,
-                        color = TextMut
+                        color = TextMuted
                     )
                 }
 
                 Icon(
                     Icons.Filled.ChevronRight,
                     null,
-                    tint = TextMut,
+                    tint = TextMuted,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -211,7 +213,7 @@ fun GatewayOptionCard(
             Text(
                 description,
                 fontSize = 14.sp,
-                color = TextSec,
+                color = TextSecondary,
                 lineHeight = 20.sp
             )
         }

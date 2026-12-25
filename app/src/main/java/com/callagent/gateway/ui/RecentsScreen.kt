@@ -29,13 +29,13 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 // Colors
-private val Bg = Color(0xFF0F172A)
-private val BgElevated = Color(0xFF1E293B)
+private val Background = Color(0xFF0F172A)
+private val BackgroundElevated = Color(0xFF1E293B)
 private val Primary = Color(0xFF0EA5E9)
 private val PrimaryLight = Color(0xFF38BDF8)
-private val TextPri = Color(0xFFF1F5F9)
-private val TextSec = Color(0xFFCBD5E1)
-private val TextMut = Color(0xFF94A3B8)
+private val TextPrimary = Color(0xFFF1F5F9)
+private val TextSecondary = Color(0xFFCBD5E1)
+private val TextMuted = Color(0xFF94A3B8)
 private val Success = Color(0xFF10B981)
 private val Error = Color(0xFFEF4444)
 private val Border = Color(0xFF334155)
@@ -109,7 +109,7 @@ fun RecentsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Bg)
+            .background(Background)
     ) {
         if (!hasPermission) {
             // Permission request UI
@@ -130,9 +130,9 @@ fun RecentsScreen(
                     
                     Spacer(modifier = Modifier.height(16.dp))
                     
-                    Text("Call History", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TextPri)
+                    Text("Call History", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("Grant permission to view your call history", fontSize = 14.sp, color = TextMut)
+                    Text("Grant permission to view your call history", fontSize = 14.sp, color = TextMuted)
                     
                     Spacer(modifier = Modifier.height(24.dp))
                     
@@ -159,11 +159,11 @@ fun RecentsScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(Icons.Outlined.History, null, tint = TextMut, modifier = Modifier.size(64.dp))
+                    Icon(Icons.Outlined.History, null, tint = TextMuted, modifier = Modifier.size(64.dp))
                     Spacer(modifier = Modifier.height(16.dp))
-                    Text("No recent calls", fontSize = 18.sp, fontWeight = FontWeight.Medium, color = TextPri)
+                    Text("No recent calls", fontSize = 18.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("Your call history will appear here", fontSize = 14.sp, color = TextMut)
+                    Text("Your call history will appear here", fontSize = 14.sp, color = TextMuted)
                 }
             }
         } else {
@@ -194,7 +194,7 @@ fun CallItem(
             .fillMaxWidth()
             .clickable { onClick() },
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = BgElevated)
+        colors = CardDefaults.cardColors(containerColor = BackgroundElevated)
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -221,10 +221,10 @@ fun CallItem(
             // Info
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = call.name ?: call.number,
+                    text = call.name ?: formatPhoneNumber(call.number),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium,
-                    color = TextPri
+                    color = TextPrimary
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -237,7 +237,7 @@ fun CallItem(
                         Text(
                             text = " • ${formatRecentDuration(call.duration)}",
                             fontSize = 12.sp,
-                            color = TextMut
+                            color = TextMuted
                         )
                     }
                 }
@@ -248,7 +248,7 @@ fun CallItem(
                 Text(
                     text = formatRecentTime(call.date),
                     fontSize = 12.sp,
-                    color = TextMut
+                    color = TextMuted
                 )
             }
             
@@ -323,8 +323,19 @@ fun formatRecentTime(timestamp: Long): String {
     }
 }
 
-fun formatRecentDuration(seconds: Long): String {
-    val mins = seconds / 60
-    val secs = seconds % 60
-    return if (mins > 0) "${mins}m ${secs}s" else "${secs}s"
+fun formatPhoneNumber(number: String): String {
+    if (number.isEmpty()) return "Unknown"
+    // Simple formatting: +91 12345 67890 -> +91 12345 67890
+    // Or US: (123) 456-7890
+    return try {
+        when {
+            number.startsWith("+") && number.length > 5 -> 
+                "${number.take(3)} ${number.drop(3).take(2)} ${number.drop(5).take(5)} ${number.drop(10)}"
+            number.length == 10 -> 
+                "(${number.take(3)}) ${number.drop(3).take(3)}-${number.drop(6)}"
+            else -> number
+        }.trim()
+    } catch (e: Exception) {
+        number
+    }
 }

@@ -17,12 +17,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 // Colors
-private val Bg = Color(0xFF0F172A)
-private val BgElevated = Color(0xFF1E293B)
+private val Background = Color(0xFF0F172A)
+private val BackgroundElevated = Color(0xFF1E293B)
 private val Primary = Color(0xFF0EA5E9)
-private val TextPri = Color(0xFFF1F5F9)
-private val TextSec = Color(0xFFCBD5E1)
-private val TextMut = Color(0xFF94A3B8)
+private val TextPrimary = Color(0xFFF1F5F9)
+private val TextSecondary = Color(0xFFCBD5E1)
+private val TextMuted = Color(0xFF94A3B8)
 private val Success = Color(0xFF10B981)
 private val Warning = Color(0xFFF59E0B)
 
@@ -39,7 +39,7 @@ fun RecordingsScreen() {
     // Mock data for now
     val recordings by remember { mutableStateOf<List<Recording>>(emptyList()) }
 
-    Box(modifier = Modifier.fillMaxSize().background(Bg)) {
+    Box(modifier = Modifier.fillMaxSize().background(Background)) {
         if (recordings.isEmpty()) {
             // Empty state
             Column(
@@ -59,9 +59,9 @@ fun RecordingsScreen() {
                 
                 Spacer(modifier = Modifier.height(16.dp))
                 
-                Text("No Recordings", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TextPri)
+                Text("No Recordings", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                 Spacer(modifier = Modifier.height(8.dp))
-                Text("Recorded calls will appear here", fontSize = 14.sp, color = TextMut)
+                Text("Recorded calls will appear here", fontSize = 14.sp, color = TextMuted)
                 
                 Spacer(modifier = Modifier.height(24.dp))
                 
@@ -69,7 +69,7 @@ fun RecordingsScreen() {
                 Card(
                     modifier = Modifier.padding(horizontal = 32.dp),
                     shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = BgElevated)
+                    colors = CardDefaults.cardColors(containerColor = BackgroundElevated)
                 ) {
                     Row(
                         modifier = Modifier.padding(16.dp),
@@ -80,7 +80,7 @@ fun RecordingsScreen() {
                         Text(
                             "Enable call recording in Settings to save conversations",
                             fontSize = 13.sp,
-                            color = TextSec,
+                            color = TextSecondary,
                             lineHeight = 18.sp
                         )
                     }
@@ -105,7 +105,7 @@ fun RecordingItem(recording: Recording) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = BgElevated)
+        colors = CardDefaults.cardColors(containerColor = BackgroundElevated)
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -125,17 +125,17 @@ fun RecordingItem(recording: Recording) {
             Spacer(modifier = Modifier.width(12.dp))
             
             Column(modifier = Modifier.weight(1f)) {
-                Text(recording.contact, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = TextPri)
+                Text(recording.contact, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     formatRecordingInfo(recording),
                     fontSize = 12.sp,
-                    color = TextMut
+                    color = TextMuted
                 )
             }
             
             IconButton(onClick = { /* Delete */ }) {
-                Icon(Icons.Outlined.Delete, "Delete", tint = TextMut)
+                Icon(Icons.Outlined.Delete, "Delete", tint = TextMuted)
             }
         }
     }

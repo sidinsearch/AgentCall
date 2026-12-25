@@ -20,13 +20,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 // Colors
-private val Bg = Color(0xFF0F172A)
-private val BgElevated = Color(0xFF1E293B)
+private val Background = Color(0xFF0F172A)
+private val BackgroundElevated = Color(0xFF1E293B)
 private val Primary = Color(0xFF0EA5E9)
 private val PrimaryLight = Color(0xFF38BDF8)
-private val TextPri = Color(0xFFF1F5F9)
-private val TextSec = Color(0xFFCBD5E1)
-private val TextMut = Color(0xFF94A3B8)
+private val TextPrimary = Color(0xFFF1F5F9)
+private val TextSecondary = Color(0xFFCBD5E1)
+private val TextMuted = Color(0xFF94A3B8)
 private val Success = Color(0xFF10B981)
 private val Warning = Color(0xFFF59E0B)
 private val Error = Color(0xFFEF4444)
@@ -56,26 +56,26 @@ fun UsbGatewayScreen(onBack: () -> Unit = {}) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Bg)
+            .background(Background)
     ) {
         // Header
         TopAppBar(
             title = {
                 Column {
-                    Text("USB Gateway", fontWeight = FontWeight.Bold, color = TextPri)
+                    Text("USB Gateway", fontWeight = FontWeight.Bold, color = TextPrimary)
                     Text(
                         if (isConnected) "Connected" else "Offline",
                         fontSize = 12.sp,
-                        color = if (isConnected) Success else TextMut
+                        color = if (isConnected) Success else TextMuted
                     )
                 }
             },
             navigationIcon = {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.Filled.ArrowBack, "Back", tint = TextPri)
+                    Icon(Icons.Filled.ArrowBack, "Back", tint = TextPrimary)
                 }
             },
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = BgElevated)
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = BackgroundElevated)
         )
 
         Column(
@@ -90,7 +90,7 @@ fun UsbGatewayScreen(onBack: () -> Unit = {}) {
                 color = when {
                     isConnected -> Success.copy(alpha = 0.15f)
                     isConnecting -> Warning.copy(alpha = 0.15f)
-                    else -> TextMut.copy(alpha = 0.1f)
+                    else -> TextMuted.copy(alpha = 0.1f)
                 },
                 modifier = Modifier.size(100.dp)
             ) {
@@ -105,7 +105,7 @@ fun UsbGatewayScreen(onBack: () -> Unit = {}) {
                         tint = when {
                             isConnected -> Success
                             isConnecting -> Warning
-                            else -> TextMut
+                            else -> TextMuted
                         },
                         modifier = Modifier.size(48.dp)
                     )
@@ -122,7 +122,7 @@ fun UsbGatewayScreen(onBack: () -> Unit = {}) {
                 },
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
-                color = TextPri
+                color = TextPrimary
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -134,7 +134,7 @@ fun UsbGatewayScreen(onBack: () -> Unit = {}) {
                     else -> "Connect your phone to computer via USB"
                 },
                 fontSize = 14.sp,
-                color = TextSec,
+                color = TextSecondary,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
 
@@ -144,17 +144,17 @@ fun UsbGatewayScreen(onBack: () -> Unit = {}) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = BgElevated)
+                colors = CardDefaults.cardColors(containerColor = BackgroundElevated)
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
-                    Text("Gateway Server", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = TextPri)
+                    Text("Gateway Server", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
                     Spacer(modifier = Modifier.height(16.dp))
 
                     // IP
                     OutlinedTextField(
                         value = serverIp,
                         onValueChange = { serverIp = it },
-                        label = { Text("Server IP", color = TextMut) },
+                        label = { Text("Server IP", color = TextMuted) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
@@ -171,7 +171,7 @@ fun UsbGatewayScreen(onBack: () -> Unit = {}) {
                     OutlinedTextField(
                         value = serverPort,
                         onValueChange = { serverPort = it },
-                        label = { Text("Port", color = TextMut) },
+                        label = { Text("Port", color = TextMuted) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),

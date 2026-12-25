@@ -20,13 +20,13 @@ import androidx.compose.ui.unit.sp
 import java.util.*
 
 // Colors
-private val Bg = Color(0xFF0F172A)
-private val BgElevated = Color(0xFF1E293B)
+private val Background = Color(0xFF0F172A)
+private val BackgroundElevated = Color(0xFF1E293B)
 private val Primary = Color(0xFF0EA5E9)
 private val PrimaryLight = Color(0xFF38BDF8)
-private val TextPri = Color(0xFFF1F5F9)
-private val TextSec = Color(0xFFCBD5E1)
-private val TextMut = Color(0xFF94A3B8)
+private val TextPrimary = Color(0xFFF1F5F9)
+private val TextSecondary = Color(0xFFCBD5E1)
+private val TextMuted = Color(0xFF94A3B8)
 private val Success = Color(0xFF10B981)
 private val Border = Color(0xFF334155)
 
@@ -61,12 +61,12 @@ fun AgentScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Bg)
+            .background(Background)
     ) {
         // Header
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            color = BgElevated
+            color = BackgroundElevated
         ) {
             Row(
                 modifier = Modifier.padding(16.dp),
@@ -77,7 +77,7 @@ fun AgentScreen(
                     modifier = Modifier
                         .size(12.dp)
                         .background(
-                            if (isCallActive) Success else TextMut,
+                            if (isCallActive) Success else TextMuted,
                             RoundedCornerShape(50)
                         )
                 )
@@ -89,17 +89,17 @@ fun AgentScreen(
                         "AI Assistant",
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
-                        color = TextPri
+                        color = TextPrimary
                     )
                     Text(
                         if (isCallActive) "Call active" else "Ready to help",
                         fontSize = 13.sp,
-                        color = TextMut
+                        color = TextMuted
                     )
                 }
                 
                 IconButton(onClick = onSettingsClick) {
-                    Icon(Icons.Outlined.Settings, "Settings", tint = TextSec)
+                    Icon(Icons.Outlined.Settings, "Settings", tint = TextSecondary)
                 }
                 
                 // Call button
@@ -126,7 +126,7 @@ fun AgentScreen(
         if (isCallActive) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                color = BgElevated.copy(alpha = 0.5f)
+                color = BackgroundElevated.copy(alpha = 0.5f)
             ) {
                 Row(
                     modifier = Modifier
@@ -178,7 +178,7 @@ fun AgentScreen(
                     ) {
                         Surface(
                             shape = RoundedCornerShape(16.dp),
-                            color = BgElevated
+                            color = BackgroundElevated
                         ) {
                             Row(
                                 modifier = Modifier.padding(16.dp),
@@ -190,7 +190,7 @@ fun AgentScreen(
                                     color = Primary
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("AI is typing...", fontSize = 14.sp, color = TextMut)
+                                Text("AI is typing...", fontSize = 14.sp, color = TextMuted)
                             }
                         }
                     }
@@ -210,13 +210,13 @@ fun AgentScreen(
                     Icon(
                         Icons.Outlined.Chat,
                         contentDescription = null,
-                        tint = TextMut,
+                        tint = TextMuted,
                         modifier = Modifier.size(64.dp)
                     )
                     Spacer(modifier = Modifier.height(16.dp))
-                    Text("Start a conversation", fontSize = 18.sp, color = TextPri)
+                    Text("Start a conversation", fontSize = 18.sp, color = TextPrimary)
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("Ask anything or start a voice call", fontSize = 14.sp, color = TextMut)
+                    Text("Ask anything or start a voice call", fontSize = 14.sp, color = TextMuted)
                 }
             }
         }
@@ -224,7 +224,7 @@ fun AgentScreen(
         // Input
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            color = BgElevated
+            color = BackgroundElevated
         ) {
             Row(
                 modifier = Modifier
@@ -235,7 +235,7 @@ fun AgentScreen(
                 OutlinedTextField(
                     value = input,
                     onValueChange = { input = it },
-                    placeholder = { Text("Type a message...", color = TextMut) },
+                    placeholder = { Text("Type a message...", color = TextMuted) },
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(24.dp),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -299,21 +299,21 @@ fun MessageBubble(msg: ChatMsg) {
                 bottomStart = if (msg.fromUser) 16.dp else 4.dp,
                 bottomEnd = if (msg.fromUser) 4.dp else 16.dp
             ),
-            color = if (msg.fromUser) Primary else BgElevated,
+            color = if (msg.fromUser) Primary else BackgroundElevated,
             modifier = Modifier.fillMaxWidth(0.85f)
         ) {
             Column(modifier = Modifier.padding(12.dp)) {
                 Text(
                     msg.text,
                     fontSize = 15.sp,
-                    color = if (msg.fromUser) Color.White else TextPri,
+                    color = if (msg.fromUser) Color.White else TextPrimary,
                     lineHeight = 20.sp
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     formatCallTime(msg.time),
                     fontSize = 11.sp,
-                    color = if (msg.fromUser) Color.White.copy(alpha = 0.7f) else TextMut
+                    color = if (msg.fromUser) Color.White.copy(alpha = 0.7f) else TextMuted
                 )
             }
         }
