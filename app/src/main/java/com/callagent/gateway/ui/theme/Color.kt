@@ -17,6 +17,11 @@ val Primary = Color(0xFF0EA5E9)             // Main blue accent (matches inline 
 val PrimaryDark = Color(0xFF0284C7)         // Darker blue variant
 val PrimaryLight = Color(0xFF38BDF8)       // Lighter blue accent (matches inline PrimaryLight)
 
+// Secondary - Blue variants for Material theming
+val Secondary = Color(0xFF3B82F6)             // Bright blue for secondary UI
+val SecondaryDark = Color(0xFF2563EB)         // Darker blue variant  
+val SecondaryLight = Color(0xFF60A5FA)        // Lighter blue variant
+
 // Text
 val TextPrimary = Color(0xFFF1F5F9)         // White-ish primary
 val TextSecondary = Color(0xFFCBD5E1)       // Gray secondary
