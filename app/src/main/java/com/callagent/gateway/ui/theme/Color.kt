@@ -56,5 +56,5 @@ val KeyBackground = Color(0xFF374151)
 val KeyPressed = Color(0xFF4B5563)
 
 // Tab bar
-val TabActive = Color(0xFFF97316)           // Orange active tab
+val TabActive = Color(0xFF14B8A6)           // Teal active tab (matches icon color)
 val TabInactive = Color(0xFF6B7280)         // Gray inactive

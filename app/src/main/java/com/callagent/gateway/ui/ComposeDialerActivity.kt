@@ -59,6 +59,7 @@ class ComposeDialerActivity : ComponentActivity() {
                     DialerScreen(
                         onCallButtonClick = { number -> placeCall(number) },
                         onGatewayClick = { showGatewayModeDialog() },
+                        onShizukuSetupClick = { showShizukuTutorial() },
                         statusText = getStatusText(shizukuState),
                         shizukuState = shizukuState.toUiState()
                     )
@@ -127,6 +128,10 @@ class ComposeDialerActivity : ComponentActivity() {
     private fun showGatewayModeDialog() {
         startActivity(Intent(this, GatewayActivity::class.java))
     }
+    
+    private fun showShizukuTutorial() {
+        startActivity(Intent(this, ShizukuSetupActivity::class.java))
+    }
 
     private fun prefillFromIntent(intent: Intent?) {
         intent?.data?.scheme?.let { scheme ->
@@ -141,11 +146,11 @@ class ComposeDialerActivity : ComponentActivity() {
 
     private fun getStatusText(state: ShizukuManager.State): String {
         return when (state) {
-            is ShizukuManager.State.NotInstalled -> "Install Shizuku for call recording"
+            is ShizukuManager.State.NotInstalled -> "Setup Shizuku for call recording"
             is ShizukuManager.State.NotRunning -> "Start Shizuku to enable recording"
             is ShizukuManager.State.NotAuthorized -> "Authorize Shizuku for this app"
             is ShizukuManager.State.Connecting -> "Connecting to Shizuku..."
-            is ShizukuManager.State.Ready -> "Ready - Recording available without root"
+            is ShizukuManager.State.Ready -> "Ready - Recording available"
             is ShizukuManager.State.Error -> state.message
         }
     }

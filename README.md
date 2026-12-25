@@ -165,11 +165,12 @@ and should be restricted to a private Tailscale/LAN path. See the full
 
 <table>
   <tr>
-    <td align="center" width="20%"><img src="docs/assets/brands/hermes-agent.png" height="58" alt="Hermes Agent"><br><strong>Hermes Agent</strong><br><sub>Local reasoning and call control</sub></td>
-    <td align="center" width="20%"><img src="docs/assets/brands/openclaw.svg" height="58" alt="OpenClaw"><br><strong>OpenClaw</strong><br><sub>Local reasoning and call control</sub></td>
-    <td align="center" width="20%"><img src="docs/assets/brands/openai-readme.svg" height="58" alt="OpenAI"><br><strong>OpenAI</strong><br><sub>Realtime transcription and speech</sub></td>
-    <td align="center" width="20%"><img src="docs/assets/brands/elevenlabs.png" height="58" alt="ElevenLabs"><br><strong>ElevenLabs</strong><br><sub>Realtime transcription and speech</sub></td>
-    <td align="center" width="20%"><img src="docs/assets/brands/supertonic-symbol.svg" height="58" alt="Supertonic"><br><strong>Supertonic</strong><br><sub>Local text to speech</sub></td>
+    <td align="center" width="16%"><img src="docs/assets/brands/hermes-agent.png" height="58" alt="Hermes Agent"><br><strong>Hermes Agent</strong><br><sub>Local reasoning and call control</sub></td>
+    <td align="center" width="16%"><img src="docs/assets/brands/openclaw.svg" height="58" alt="OpenClaw"><br><strong>OpenClaw</strong><br><sub>Local reasoning and call control</sub></td>
+    <td align="center" width="16%"><img src="docs/assets/brands/openai-readme.svg" height="58" alt="OpenAI"><br><strong>OpenAI</strong><br><sub>Realtime transcription and speech</sub></td>
+    <td align="center" width="16%"><img src="docs/assets/brands/elevenlabs.png" height="58" alt="ElevenLabs"><br><strong>ElevenLabs</strong><br><sub>Realtime transcription and speech</sub></td>
+    <td align="center" width="16%"><img src="docs/assets/brands/sarvam-ai.svg" height="58" alt="Sarvam AI"><br><strong>Sarvam AI</strong><br><sub>Indian language TTS (bulbul)</sub></td>
+    <td align="center" width="16%"><img src="docs/assets/brands/supertonic-symbol.svg" height="58" alt="Supertonic"><br><strong>Supertonic</strong><br><sub>Local text to speech</sub></td>
   </tr>
 </table>
 
@@ -348,7 +349,7 @@ Open **AgentCall Desktop → Speech**.
 | Function | Supported providers |
 |---|---|
 | Speech to text | OpenAI realtime transcription, ElevenLabs Scribe realtime |
-| Text to speech | ElevenLabs streaming TTS, OpenAI TTS, local Supertonic |
+| Text to speech | ElevenLabs streaming TTS, OpenAI TTS, Sarvam AI bulbul (Indian languages), local Supertonic |
 
 Provider keys are write-only: the desktop renderer and MCP server cannot read
 them back. Changing the TTS provider, model, voice, or language invalidates the

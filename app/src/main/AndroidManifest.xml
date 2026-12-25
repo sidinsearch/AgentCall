@@ -95,6 +95,11 @@
             android:exported="false"
             android:label="Network Gateway" />
 
+        <activity
+            android:name=".ui.ShizukuSetupActivity"
+            android:exported="false"
+            android:label="Setup Shizuku" />
+
         <service
             android:name=".gsm.GsmCallService"
             android:permission="android.permission.BIND_INCALL_SERVICE"

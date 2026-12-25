@@ -26,6 +26,7 @@ import com.callagent.gateway.ui.theme.*
 fun DialerScreen(
     onCallButtonClick: (String) -> Unit = {},
     onGatewayClick: () -> Unit = {},
+    onShizukuSetupClick: () -> Unit = {},
     statusText: String = "Ready to call",
     shizukuState: ShizukuState = ShizukuState.NotInstalled
 ) {
@@ -47,7 +48,7 @@ fun DialerScreen(
                             color = TextPrimary
                         )
                         Spacer(modifier = Modifier.width(12.dp))
-                        ShizukuStatusIndicator(state = shizukuState)
+                        ShizukuStatusIndicator(state = shizukuState, onClick = onShizukuSetupClick)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -58,7 +59,7 @@ fun DialerScreen(
                     OutlinedButton(
                         onClick = onGatewayClick,
                         colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = Secondary
+                            contentColor = Primary
                         ),
                         shape = RoundedCornerShape(8.dp)
                     ) {
@@ -157,9 +158,9 @@ sealed class ShizukuState {
 }
 
 @Composable
-fun ShizukuStatusIndicator(state: ShizukuState) {
+fun ShizukuStatusIndicator(state: ShizukuState, onClick: () -> Unit = {}) {
     val (color, text) = when (state) {
-        is ShizukuState.NotInstalled -> Border to "Install Shizuku"
+        is ShizukuState.NotInstalled -> Primary to "Setup Shizuku"
         is ShizukuState.NotRunning -> Warning to "Start Shizuku"
         is ShizukuState.NotAuthorized -> Warning to "Authorize"
         is ShizukuState.Connecting -> Info to "Connecting..."
@@ -168,6 +169,7 @@ fun ShizukuStatusIndicator(state: ShizukuState) {
     }
 
     Surface(
+        onClick = onClick,
         shape = RoundedCornerShape(12.dp),
         color = color.copy(alpha = 0.2f),
         modifier = Modifier.padding(4.dp)
@@ -207,7 +209,7 @@ fun StatusBanner(text: String) {
             Icon(
                 Icons.Outlined.Info,
                 contentDescription = null,
-                tint = Secondary,
+                tint = Primary,
                 modifier = Modifier.size(20.dp)
             )
             Spacer(modifier = Modifier.width(12.dp))
@@ -255,7 +257,7 @@ fun DialpadScreen(
             shape = RoundedCornerShape(16.dp)
         )
 
-        // Keypad grid
+        // Keypad grid with proper spacing
         val keys = listOf(
             listOf("1", "2", "3"),
             listOf("4", "5", "6"),
@@ -266,7 +268,7 @@ fun DialpadScreen(
         keys.forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 row.forEach { key ->
                     DialKey(
@@ -278,6 +280,7 @@ fun DialpadScreen(
                     )
                 }
             }
+            Spacer(modifier = Modifier.height(8.dp))
         }
 
         // Action buttons
@@ -343,8 +346,10 @@ fun DialKey(
 
     Surface(
         onClick = onClick,
-        modifier = modifier.height(72.dp),
-        shape = RoundedCornerShape(16.dp),
+        modifier = modifier
+            .height(76.dp)
+            .padding(horizontal = 4.dp),
+        shape = RoundedCornerShape(20.dp),
         color = if (isPressed) KeyPressed else KeyBackground,
         tonalElevation = 0.dp
     ) {
@@ -353,8 +358,8 @@ fun DialKey(
         ) {
             Text(
                 text = key,
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold,
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Medium,
                 color = TextPrimary
             )
         }
@@ -449,9 +454,9 @@ fun RecordingsScreen() {
             )
             Spacer(modifier = Modifier.height(24.dp))
             Text(
-                "Setup Shizuku for recording without root",
+                "Setup Shizuku for call recording",
                 fontSize = 12.sp,
-                color = Secondary
+                color = Primary
             )
         }
     }

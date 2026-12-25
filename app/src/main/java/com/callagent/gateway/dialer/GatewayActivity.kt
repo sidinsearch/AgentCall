@@ -16,15 +16,16 @@ import com.callagent.gateway.usb.UsbGatewayActivity
 
 /** Branded gateway entry screen with the same card and colour language as the dialer. */
 class GatewayActivity : Activity() {
-    private val pageBackground = Color.rgb(10, 18, 32)
-    private val surfaceColor = Color.rgb(17, 28, 48)
-    private val primary = Color.rgb(45, 212, 191)
-    private val primaryDark = Color.rgb(153, 246, 228)
-    private val primarySoft = Color.rgb(18, 59, 66)
-    private val textPrimary = Color.rgb(248, 250, 252)
-    private val label = Color.rgb(203, 213, 225)
-    private val muted = Color.rgb(148, 163, 184)
-    private val border = Color.rgb(38, 54, 80)
+    // Match Compose theme colors from Color.kt
+    private val pageBackground = Color.rgb(17, 24, 39)      // Background #111827
+    private val surfaceColor = Color.rgb(31, 41, 55)        // BackgroundElevated #1F2937
+    private val primary = Color.rgb(15, 118, 110)          // Primary #0F766E
+    private val primaryDark = Color.rgb(20, 184, 166)       // PrimaryLight #14B8A6
+    private val primarySoft = Color.rgb(6, 95, 88)         // PrimaryDark-ish for backgrounds
+    private val textPrimary = Color.rgb(249, 250, 251)     // TextPrimary #F9FAFB
+    private val label = Color.rgb(156, 163, 175)           // TextSecondary #9CA3AF
+    private val muted = Color.rgb(107, 114, 128)           // TextMuted #6B7280
+    private val border = Color.rgb(55, 65, 81)             // Border #374151
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
