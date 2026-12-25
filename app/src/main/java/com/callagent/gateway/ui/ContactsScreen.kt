@@ -1,3 +1,4 @@
+import androidx.compose.ui.graphics.Color
 package com.callagent.gateway.ui
 
 import android.Manifest
@@ -21,8 +22,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
+// Colors (inline)
+private val Background = Color(0xFF0F172A)
+private val BackgroundElevated = Color(0xFF1E293B)
+private val Primary = Color(0xFF0EA5E9)
+private val PrimaryLight = Color(0xFF38BDF8)
+private val TextPrimary = Color(0xFFF1F5F9)
+private val TextSecondary = Color(0xFFCBD5E1)
+private val TextMuted = Color(0xFF94A3B8)
+private val Success = Color(0xFF10B981)
+private val Warning = Color(0xFFF59E0B)
+private val Border = Color(0xFF334155)
 import androidx.core.content.ContextCompat
-import com.callagent.gateway.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

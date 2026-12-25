@@ -16,7 +16,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.callagent.gateway.ui.theme.*
+
+// Colors (inline)
+private val Background = Color(0xFF0F172A)
+private val BackgroundElevated = Color(0xFF1E293B)
+private val Primary = Color(0xFF0EA5E9)
+private val PrimaryLight = Color(0xFF38BDF8)
+private val TextPrimary = Color(0xFFF1F5F9)
+private val TextSecondary = Color(0xFFCBD5E1)
+private val TextMuted = Color(0xFF94A3B8)
+private val Success = Color(0xFF10B981)
+private val Warning = Color(0xFFF59E0B)
+private val Info = Color(0xFF3B82F6)
+private val Error = Color(0xFFEF4444)
+private val TabActive = Primary
+private val Border = Color(0xFF334155)
 
 /**
  * Modern Dialer Screen with Linear-inspired dark UI
@@ -121,6 +135,16 @@ fun DialerScreen(
                     )
                 )
                 NavigationBarItem(
+                    selected = selectedTab == DialerTab.AGENT,
+                    onClick = { selectedTab = DialerTab.AGENT },
+                    icon = { Icon(Icons.Outlined.SmartToy, "Agent") },
+                    label = { Text("Agent") },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = TabActive,
+                        indicatorColor = TabActive.copy(alpha = 0.2f)
+                    )
+                )
+                NavigationBarItem(
                     selected = selectedTab == DialerTab.RECORDINGS,
                     onClick = { selectedTab = DialerTab.RECORDINGS },
                     icon = { Icon(Icons.Outlined.Folder, "Recordings") },
@@ -152,6 +176,7 @@ fun DialerScreen(
                         onCallClick = { onCallButtonClick(dialNumber.text) }
                     )
                 }
+                DialerTab.AGENT -> AgentScreen()
                 DialerTab.RECORDINGS -> RecordingsScreen()
             }
         }
@@ -159,7 +184,7 @@ fun DialerScreen(
 }
 
 enum class DialerTab {
-    RECENTS, CONTACTS, DIALPAD, RECORDINGS
+    RECENTS, CONTACTS, DIALPAD, AGENT, RECORDINGS
 }
 
 sealed class ShizukuState {
