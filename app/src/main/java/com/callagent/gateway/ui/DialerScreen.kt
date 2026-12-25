@@ -133,7 +133,7 @@ fun DialerScreen(
                 DialerTab.DIALPAD -> {
                     DialpadScreen(
                         number = dialNumber,
-                        onNumberChange = { dialNumber = it },
+                        onNumberChange = { newValue -> dialNumber = newValue },
                         onCallClick = { onCallButtonClick(dialNumber.text) }
                     )
                 }
@@ -252,12 +252,6 @@ fun DialpadScreen(
                 )
             },
             singleLine = true,
-            colors = TextFieldDefaults.outlinedTextFieldColors(
-                containerColor = BackgroundElevated,
-                unfocusedBorderColor = Border,
-                focusedBorderColor = Primary,
-                cursorColor = Primary
-            ),
             shape = RoundedCornerShape(16.dp)
         )
 

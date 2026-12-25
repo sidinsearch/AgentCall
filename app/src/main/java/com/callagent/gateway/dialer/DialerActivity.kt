@@ -116,7 +116,7 @@ class DialerActivity : AppCompatActivity() {
         showRecents()
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         prefillFromIntent(intent)
