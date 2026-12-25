@@ -37,8 +37,9 @@ class GatewayActivity : Activity() {
     private fun buildContent(): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setBackgroundColor(pageBackground)
-        setPadding(dp(20), dp(16), dp(20), dp(24))
+        setPadding(dp(16), dp(16), dp(16), dp(24))
 
+        // Header row with back button, title, and badge
         addView(LinearLayout(this@GatewayActivity).apply {
             gravity = Gravity.CENTER_VERTICAL
             addView(TextView(this@GatewayActivity).apply {
@@ -49,40 +50,43 @@ class GatewayActivity : Activity() {
                 gravity = Gravity.CENTER
                 includeFontPadding = false
                 setOnClickListener { finish() }
-                layoutParams = LinearLayout.LayoutParams(dp(42), dp(50))
+                layoutParams = LinearLayout.LayoutParams(dp(42), dp(42))
             })
             addView(TextView(this@GatewayActivity).apply {
                 text = "Gateway"
-                textSize = 22f
+                textSize = 20f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(textPrimary)
                 gravity = Gravity.CENTER_VERTICAL
                 includeFontPadding = false
-                layoutParams = LinearLayout.LayoutParams(0, dp(50), 1f)
+                layoutParams = LinearLayout.LayoutParams(0, dp(42), 1f)
             })
             addView(TextView(this@GatewayActivity).apply {
-                text = "CONNECTION"
-                textSize = 11f
+                text = "SELECT"
+                textSize = 10f
                 letterSpacing = 0.08f
                 setTypeface(typeface, Typeface.BOLD)
-                setTextColor(primary)
+                setTextColor(primaryDark)
                 gravity = Gravity.CENTER_VERTICAL
                 includeFontPadding = false
+                background = rounded(primarySoft, dp(12), Color.TRANSPARENT)
+                setPadding(dp(12), dp(6), dp(12), dp(6))
             })
         })
 
         addView(TextView(this@GatewayActivity).apply {
-            text = "Choose a connection mode"
-            textSize = 28f
+            text = "Choose connection mode"
+            textSize = 26f
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(primaryDark)
-            setPadding(dp(2), dp(18), 0, dp(4))
+            setPadding(dp(0), dp(20), 0, dp(0))
         })
         addView(TextView(this@GatewayActivity).apply {
-            text = "Connect AgentCall to your phone over a cable or a secure private network."
-            textSize = 15f
+            text = "Connect AgentCall via cable or secure private network."
+            textSize = 14f
             setTextColor(muted)
-            setPadding(dp(2), 0, 0, dp(22))
+            setLineSpacing(2f, 1f)
+            setPadding(dp(0), dp(8), 0, dp(20))
         })
 
         addModeCard(
@@ -121,7 +125,7 @@ class GatewayActivity : Activity() {
     ) {
         val card = LinearLayout(this@GatewayActivity).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(16), dp(18), dp(16))
+            setPadding(dp(18), dp(18), dp(18), dp(18))
             background = rounded(surfaceColor, dp(14), border)
             isClickable = true
             setOnClickListener { onClick() }
@@ -130,17 +134,20 @@ class GatewayActivity : Activity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT,
             ).apply { bottomMargin = dp(12) }
         }
+        // Header row: icon + text column
         card.addView(LinearLayout(this@GatewayActivity).apply {
             gravity = Gravity.CENTER_VERTICAL
+            // Icon badge
             val badge = TextView(this@GatewayActivity).apply {
                 text = icon
-                textSize = 24f
+                textSize = 22f
                 gravity = Gravity.CENTER
                 setTextColor(primaryDark)
-                background = rounded(primarySoft, dp(12), Color.TRANSPARENT)
+                background = rounded(0F065E58.toInt(), dp(12), Color.TRANSPARENT)
                 layoutParams = LinearLayout.LayoutParams(dp(48), dp(48))
             }
             addView(badge)
+            // Icon + title column
             addView(LinearLayout(this@GatewayActivity).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(dp(14), 0, 0, 0)
@@ -149,25 +156,27 @@ class GatewayActivity : Activity() {
                     textSize = 10f
                     letterSpacing = 0.08f
                     setTypeface(typeface, Typeface.BOLD)
-                    setTextColor(primary)
+                    setTextColor(primaryDark)
                 })
                 addView(TextView(this@GatewayActivity).apply {
                     text = title
-                    textSize = 19f
+                    textSize = 18f
                     setTypeface(typeface, Typeface.BOLD)
                     setTextColor(textPrimary)
-                    setPadding(0, dp(2), 0, 0)
+                    setPadding(0, dp(4), 0, 0)
                 })
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             })
         })
+        // Detail text
         card.addView(TextView(this@GatewayActivity).apply {
             text = detail
             textSize = 14f
             setTextColor(label)
             setLineSpacing(2f, 1f)
-            setPadding(dp(2), dp(14), dp(2), dp(14))
+            setPadding(dp(0), dp(14), dp(0), dp(14))
         })
+        // Action button
         card.addView(TextView(this@GatewayActivity).apply {
             text = "$action   →"
             textSize = 14f
@@ -175,8 +184,8 @@ class GatewayActivity : Activity() {
             setTextColor(primaryDark)
             gravity = Gravity.CENTER_VERTICAL
             background = rounded(primarySoft, dp(10), Color.TRANSPARENT)
-            setPadding(dp(14), 0, dp(14), 0)
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(44))
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         })
         addView(card)
     }

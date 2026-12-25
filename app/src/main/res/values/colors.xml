@@ -1,36 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand -->
+    <!-- Brand - Teal Primary -->
     <color name="primary">#0F766E</color>
+    <color name="primary_light">#14B8A6</color>
     <color name="primary_dark">#115E59</color>
-    <color name="primary_soft">#E3F5F2</color>
+    <color name="primary_soft">#0C4A42</color>
     <color name="call_accept">#15803D</color>
     <color name="on_call_accept">#FFFFFF</color>
-    <color name="tab_text_selected">#115E59</color>
-    <color name="dialer_status_text">#115E59</color>
+    <color name="tab_text_selected">#14B8A6</color>
+    <color name="dialer_status_text">#14B8A6</color>
     <color name="call_end">#B42318</color>
     <color name="danger">#B42318</color>
+    <color name="warning">#F59E0B</color>
+    <color name="success">#10B981</color>
+    <color name="info">#3B82F6</color>
+    <color name="error">#EF4444</color>
 
-    <!-- Backgrounds -->
-    <color name="background">#F9FAFB</color>
-    <color name="surface">#FFFFFF</color>
+    <!-- Backgrounds - Dark Theme -->
+    <color name="background">#111827</color>
+    <color name="background_elevated">#1F2937</color>
+    <color name="surface">#1F2937</color>
+    <color name="surface_variant">#374151</color>
 
-    <!-- Text -->
-    <color name="text_primary">#111827</color>
-    <color name="text_label">#374151</color>
-    <color name="text_secondary">#6B7280</color>
-    <color name="text_log">#4B5563</color>
-    <color name="text_hint">#9CA3AF</color>
-    <color name="hero_text_primary">#134E4A</color>
-    <color name="hero_text_secondary">#475569</color>
+    <!-- Text - Dark Theme -->
+    <color name="text_primary">#F9FAFB</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="text_muted">#6B7280</color>
+    <color name="text_label">#374151</text>
+    <color name="text_log">#D1D5DB</color>
+    <color name="text_hint">#6B7280</color>
+    <color name="hero_text_primary">#14B8A6</color>
+    <color name="hero_text_secondary">#9CA3AF</color>
 
     <!-- Buttons -->
     <color name="btn_secondary">#374151</color>
+    <color name="btn_primary_text">#FFFFFF</color>
 
     <!-- Borders -->
-    <color name="border_input">#D1D5DB</color>
-    <color name="border_card">#E5E7EB</color>
+    <color name="border">#374151</color>
+    <color name="border_input">#4B5563</color>
+    <color name="border_card">#374151</color>
 
     <!-- Status bar -->
-    <color name="status_bar">#FFFFFF</color>
+    <color name="status_bar">#111827</color>
+    <color name="navigation_bar">#111827</color>
+
+    <!-- Legacy compatibility -->
+    <color name="background_light">#F9FAFB</color>
+    <color name="text_primary_light">#111827</color>
 </resources>
