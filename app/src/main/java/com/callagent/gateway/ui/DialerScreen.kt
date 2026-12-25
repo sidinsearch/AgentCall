@@ -273,7 +273,7 @@ fun DialpadScreen(
                         key = key,
                         modifier = Modifier.weight(1f),
                         onClick = {
-                            onNumberChange(number + key)
+                            onNumberChange(TextFieldValue(number.text + key))
                         }
                     )
                 }
